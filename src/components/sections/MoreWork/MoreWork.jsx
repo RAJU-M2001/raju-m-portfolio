@@ -22,30 +22,46 @@ export default function MoreWork() {
         </div>
 
         <ul className="more-grid">
-          {moreWork.map((work, index) => (
-            <li
-              key={work.title}
-              className="more-card"
-              data-reveal
-              style={{ '--d': `${index * 0.08}s` }}
-            >
-              <div className="more-img">
-                {work.image ? (
-                  <img
-                    src={assetPath(work.image)}
-                    alt={`${work.title} design`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <TaskListPlaceholder />
-                )}
-              </div>
-              <p className="label">{work.category}</p>
-              <h3>{work.title}</h3>
-              <p>{work.description}</p>
-            </li>
-          ))}
+          {moreWork.map((work, index) => {
+            const media = work.image ? (
+              <img
+                src={assetPath(work.image)}
+                alt={`${work.title} design`}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <TaskListPlaceholder />
+            )
+
+            return (
+              <li
+                key={work.title}
+                className="more-card"
+                data-reveal
+                style={{ '--d': `${index * 0.08}s` }}
+              >
+                <div className="more-img">
+                  {work.url ? (
+                    <a
+                      className="more-img-link"
+                      href={work.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${work.title} website`}
+                    >
+                      {media}
+                    </a>
+                  ) : (
+                    media
+                  )}
+                </div>
+                <p className="label">{work.category}</p>
+                <h3>{work.title}</h3>
+                <p>{work.description}</p>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
